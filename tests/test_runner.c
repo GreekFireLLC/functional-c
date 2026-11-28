@@ -1030,14 +1030,21 @@ static void test_usage_and_io_errors(void) {
     const char *c5[] = {g_fc2c, "a.fc", "b.fc", "--out", "tests/work/cli-usage/c.c", NULL};
     const char *c6[] = {g_fc2c, "tests/does-not-exist.fc", "--out", "tests/work/cli-usage/x.c", NULL};
     const char *c7[] = {g_fc2c, "--help", NULL};
+    /* '--target c' is what the .NET translator takes; fc2c accepts it and refuses the F# target. */
+    const char *c8[] = {g_fc2c, "examples/sum_squares.fc", "--out", "tests/work/cli-usage/t.c", "--target", "c", NULL};
+    const char *c9[] = {g_fc2c, "examples/sum_squares.fc", "--out", "tests/work/cli-usage/f.fs", "--target", "fsharp", NULL};
+    const char *c10[] = {g_fc2c, "examples/sum_squares.fc", "--out", "tests/work/cli-usage/n.c", "--target", NULL};
+    const char *c11[] = {g_fc2c, "examples/sum_squares.fc", "--out", "tests/work/cli-usage/d.c", "--target", "c", "--target", "c", NULL};
+    const char *c12[] = {g_fc2c, "examples/sum_squares.fc", "--out", "tests/work/cli-usage/u.c", "--target", "rust", NULL};
 
-    const char *const *cases[] = {c0, c1, c2, c3, c4, c5, c6, c7};
-    int expected[] = {2, 2, 2, 2, 2, 2, 3, 0};
+    const char *const *cases[] = {c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12};
+    int expected[] = {2, 2, 2, 2, 2, 2, 3, 0, 0, 2, 2, 2, 2};
+    const int case_count = (int)(sizeof(expected) / sizeof(expected[0]));
 
     bool ok = true;
     Buf detail;
     buf_init(&detail);
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < case_count; i++) {
         ProcResult r;
         run_process(cases[i], &r);
         if (r.exit_code != expected[i]) {
@@ -1052,7 +1059,16 @@ static void test_usage_and_io_errors(void) {
         buf_append(&detail, "output file created for missing input");
         ok = false;
     }
-    if (ok) buf_append(&detail, "all 8 CLI cases returned expected exit codes (0/2/3)");
+    if (ok && !file_exists("tests/work/cli-usage/t.c")) {
+        buf_append(&detail, "'--target c' wrote no output file");
+        ok = false;
+    }
+    if (ok && (file_exists("tests/work/cli-usage/f.fs") || file_exists("tests/work/cli-usage/n.c") ||
+               file_exists("tests/work/cli-usage/d.c") || file_exists("tests/work/cli-usage/u.c"))) {
+        buf_append(&detail, "output file created for a bad '--target'");
+        ok = false;
+    }
+    if (ok) buf_printf(&detail, "all %d CLI cases returned expected exit codes (0/2/3)", case_count);
     record_result(name, "cli", ok, detail.data, now_sec() - t0);
     buf_free(&detail);
 }

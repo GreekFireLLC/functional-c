@@ -28,10 +28,10 @@ src/lexer.c    (424 lines)  — Tokenizer, character/integer literals, FC1001–
 src/parser.c   (883 lines)  — Recursive-descent parser with C precedence, FC2001–FC2002
 src/checker.c  (783 lines)  — Scopes, types, mutability, captures, conversions, dead code, FC3001–FC3018
 src/emitter.c (1154 lines)  — Lambda lifting, transitive captures, sequencing, UB-free C17 output
-src/main.c     (511 lines)  — Arena/StrBuf/DiagList implementation, CLI, atomic file write
+src/main.c     (541 lines)  — Arena/StrBuf/DiagList implementation, CLI, atomic file write
 ───────────────────────────
-Total:        4,175 lines of C17 (0 external dependencies)
-Test harness: 1,273 lines of C17 (tests/test_runner.c)
+Total:        4,205 lines of C17 (0 external dependencies)
+Test harness: 1,300 lines of C17 (tests/test_runner.c)
 ```
 
 ### Memory management

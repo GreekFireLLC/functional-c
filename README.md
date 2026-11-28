@@ -37,6 +37,7 @@ Related branches in this repository:
 | `tests/cases/reject/*.fc` | 69 invalid programs that `fc2c` must reject with exact diagnostics |
 | `Makefile` | Cross-platform build/sample/test targets (`make`, `make sample`, `make test`) |
 | `verify.ps1` | End-to-end verification script writing `TEST-RESULTS.md` |
+| `docs/LANGUAGE.md` | **The language guide: syntax, rules and use**, the same for both translators |
 | `docs/NATIVE-C.md` | Full design, translation rules, and verification documentation |
 | `docs/COMPARISON.md` | What Functional C can do compared to other functional languages and standard C |
 | `TEST-RESULTS.md` | Exact commands, exit codes, and outputs from the latest `verify.ps1` run |
@@ -69,6 +70,9 @@ function reaching its end without `return`, and uninitialized declarations such 
 .\fc2c.exe examples/sum_squares.fc --out generated/sum_squares.c --strict
 ```
 
+`fc2c` also accepts `--target c`, so a command line written for the .NET translator on
+`feature/c-target` works unchanged. It writes C17 only: `--target fsharp` is refused with exit code 2.
+
 ### Exit codes
 
 | Code | Meaning |
@@ -98,6 +102,8 @@ diagnostic file/line/column/code/message, and that no output or `.tmp` file was 
 
 ## Language & translation overview
 
+**[docs/LANGUAGE.md](docs/LANGUAGE.md) is the guide to the language**: its syntax, the rules the
+translator checks, what a program does when it runs, and how to use either translator. In short,
 Functional C implements the exact version 1.3/1.4 language contract:
 
 - **Types:** `int` (`int32_t`), `bool`/`_Bool` (`bool`), `char`/`signed char` (`int8_t`), `unsigned char` (`uint8_t`).

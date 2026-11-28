@@ -399,9 +399,11 @@ static const char *USAGE =
     "Functional C -> C17 translator (fc2c, native C17, version 1.4)\n"
     "\n"
     "Usage:\n"
-    "  fc2c <input.fc> --out <output.c> [--strict]\n"
+    "  fc2c <input.fc> --out <output.c> [--target c] [--strict]\n"
     "\n"
     "Options:\n"
+    "  --target c Accepted so that a command line written for the .NET translator also works here.\n"
+    "             fc2c writes C17 only; the F# target needs the .NET translator.\n"
     "  --strict   Reject what C accepts but a careful programmer avoids: a number stored in a bool,\n"
     "             unreachable code, a function that can reach its end without returning, and a\n"
     "             variable declared without a value. Without it the first is converted as in C,\n"
@@ -415,8 +417,20 @@ static const char *USAGE =
 
 static int usage_error(const char *msg) {
     fprintf(stderr, "error: %s\n", msg);
-    fprintf(stderr, "usage: fc2c <input.fc> --out <output.c> [--strict]   (use --help for details)\n");
+    fprintf(stderr, "usage: fc2c <input.fc> --out <output.c> [--target c] [--strict]   (use --help for details)\n");
     return EXIT_USAGE_ERROR;
+}
+
+/* The .NET translator spells its other target 'fsharp' or 'fs', in any letter case. */
+static bool is_fsharp_target(const char *s) {
+    char lower[8];
+    size_t n = strlen(s);
+    if (n >= sizeof(lower)) return false;
+    for (size_t i = 0; i <= n; i++) {
+        char c = s[i];
+        lower[i] = (c >= 'A' && c <= 'Z') ? (char)(c - 'A' + 'a') : c;
+    }
+    return strcmp(lower, "fsharp") == 0 || strcmp(lower, "fs") == 0;
 }
 
 int main(int argc, char **argv) {
@@ -433,6 +447,7 @@ int main(int argc, char **argv) {
     const char *input = NULL;
     const char *output = NULL;
     bool strict = false;
+    bool target_given = false;
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--strict") == 0) {
@@ -441,6 +456,21 @@ int main(int argc, char **argv) {
             if (i + 1 >= argc) return usage_error("'--out' must be followed by an output file path");
             if (output) return usage_error("'--out' was given more than once");
             output = argv[++i];
+        } else if (strcmp(argv[i], "--target") == 0) {
+            if (i + 1 >= argc) return usage_error("'--target' must be followed by 'c'");
+            if (target_given) return usage_error("'--target' was given more than once");
+            target_given = true;
+            const char *raw = argv[++i];
+            if (strcmp(raw, "c") != 0 && strcmp(raw, "C") != 0) {
+                char buf[256];
+                if (is_fsharp_target(raw)) {
+                    snprintf(buf, sizeof(buf),
+                             "target '%s' is not available in fc2c, which writes C17 only; use the .NET translator for F#", raw);
+                } else {
+                    snprintf(buf, sizeof(buf), "unknown target '%s'; expected 'c'", raw);
+                }
+                return usage_error(buf);
+            }
         } else if (argv[i][0] == '-') {
             char buf[256];
             snprintf(buf, sizeof(buf), "unknown option '%s'", argv[i]);

@@ -53,6 +53,7 @@ programs: there are no pointers, arrays, structures, strings, `switch`, headers 
 | `tests/cases/reject/*.fc` | Invalid programs that the translator must reject with a specific diagnostic |
 | `verify.ps1` | Runs the whole workflow and all tests, then writes `TEST-RESULTS.md` |
 | `TEST-RESULTS.md` | Results of the latest `verify.ps1` run |
+| `docs/LANGUAGE.md` | **The language guide: syntax, rules and use**, the same for this translator and for the native one (`fc2c`, branch `native-c`) |
 | `docs/C-TARGET.md` | Architecture, translation rules, side-by-side F# vs. C17 comparison, and verification details for the C17 backend |
 
 ## Quick start
@@ -158,6 +159,11 @@ if the translator gives one more or one fewer. A test with `//! flags: --strict`
 mode.
 
 ## The language
+
+[docs/LANGUAGE.md](docs/LANGUAGE.md) is the guide to the language and its use. It applies equally to
+this translator and to `fc2c`, the translator written in C on the
+[`native-c`](https://github.com/GreekFireLLC/functional-c/tree/native-c) branch, which needs no .NET
+and writes the same C17. The reference below is the detailed version for this branch.
 
 ```c
 // Immutable bindings, lambdas and recursion (version 0)...

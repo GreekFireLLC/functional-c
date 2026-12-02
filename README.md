@@ -11,8 +11,8 @@ examples/sum_squares.fc ──► fc2c (C17) ──► generated/sum_squares.c �
 
 Related branches in this repository:
 
-- **`main`** — original Functional C → F# translator (C# / .NET SDK, version 1.3).
-- **`feature/c-target`** — dual-target C# translator supporting both F# and C17.
+- **`main`** — the C# / .NET translator, version 1.4, which writes both F# and C17.
+- **`feature/c-target`** — where the C17 backend of that translator was developed; merged into `main`.
 - **`native-c`** (this branch) — standalone C17 translator (`fc2c`) and C17 test runner; zero .NET required.
 
 ## Requirements
@@ -70,8 +70,8 @@ function reaching its end without `return`, and uninitialized declarations such 
 .\fc2c.exe examples/sum_squares.fc --out generated/sum_squares.c --strict
 ```
 
-`fc2c` also accepts `--target c`, so a command line written for the .NET translator on
-`feature/c-target` works unchanged. It writes C17 only: `--target fsharp` is refused with exit code 2.
+`fc2c` also accepts `--target c`, so a command line written for the .NET translator on `main`
+works unchanged. It writes C17 only: `--target fsharp` is refused with exit code 2.
 
 ### Exit codes
 

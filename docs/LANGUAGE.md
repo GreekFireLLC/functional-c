@@ -4,7 +4,7 @@ Version 1.4 · November 2026
 
 Functional C is a small language with C syntax and two functional features on top: immutable `let`
 bindings and local lambdas. This guide describes the language as it stands and how to use it. It is
-the same file on the `feature/c-target` and `native-c` branches, because the language is the same on
+the same file on the `main` and `native-c` branches, because the language is the same on
 both.
 
 - [1. Two translators, one language](#1-two-translators-one-language)
@@ -26,7 +26,7 @@ language's compiler builds the program. There are two translators:
 
 | | .NET translator | Native translator |
 | --- | --- | --- |
-| Branch | [`feature/c-target`](https://github.com/GreekFireLLC/functional-c/tree/feature/c-target) | [`native-c`](https://github.com/GreekFireLLC/functional-c/tree/native-c) |
+| Branch | [`main`](https://github.com/GreekFireLLC/functional-c/tree/main) | [`native-c`](https://github.com/GreekFireLLC/functional-c/tree/native-c) |
 | Program | `FunctionalC.Compiler` | `fc2c` |
 | Written in | C# | C17 |
 | Needs | The .NET SDK | A C17 compiler |
@@ -57,8 +57,8 @@ With GNU Make, `make` builds the translator and `make test` runs the tests.
 
 ### With .NET
 
-You need the .NET SDK, and a C compiler if you want the C target. On the `feature/c-target` branch,
-to go through F#:
+You need the .NET SDK, and a C compiler if you want the C target. On the `main` branch, to go through
+F#:
 
 ```text
 dotnet run --project src/FunctionalC.Compiler -- examples/tour.fc --out generated/SampleApp/Program.fs
